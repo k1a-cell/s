@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaliCypher | Master Ethical Hacking</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --dark-bg: #0a0a0a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background-color: var(--dark-bg); color: #ccc; overflow-x: hidden; }
+
+        /* --- RESPONSIVE NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(0,0,0,0.95);
+            position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #222;
+        }
+        .logo { color: white; font-weight: bold; font-size: 1.2rem; z-index: 1001; }
+        .logo span { color: var(--neon-green); }
+
+        /* Desktop Links */
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { color: #888; text-decoration: none; font-size: 0.8rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--neon-green); }
+
+        /* Mobile Menu Button */
+        .menu-toggle { display: none; cursor: pointer; color: var(--neon-green); font-size: 1.5rem; z-index: 1001; }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 20px; background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+        h1 { font-size: 3rem; color: white; margin-bottom: 15px; width: 90%; }
+        h1 span { color: var(--neon-green); }
+        p { max-width: 600px; color: #777; margin-bottom: 30px; font-size: 0.9rem; }
+
+        /* --- AUTH MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 2000;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .auth-card {
+            width: 100%; max-width: 400px; padding: 30px; border: 1px solid var(--neon-green);
+            background: #000; position: relative;
+        }
+        input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background: #111; border: 1px solid #333; color: var(--neon-green); outline: none;
+        }
+        .cta-btn {
+            background: var(--neon-green); color: black; padding: 12px 24px;
+            text-decoration: none; font-weight: bold; border-radius: 2px; cursor: pointer; border: none;
+        }
+        .close-btn { color: #555; cursor: pointer; position: absolute; top: 10px; right: 10px; font-size: 0.8rem; }
+        .hidden { display: none; }
+
+        /* --- MOBILE MEDIA QUERIES --- */
+        /* --- SECTION STYLES --- */
+        section {
+            padding: 80px 5%; margin-top: 60px;
+            border-top: 1px solid #222;
+        }
+        section h2 {
+            font-size: 2.5rem; color: white; text-align: center;
+            margin-bottom: 20px;
+        }
+        section h2 span { color: var(--neon-green); }
+        .section-subtitle {
+            text-align: center; color: #777; margin-bottom: 60px;
+            font-size: 0.95rem;
+        }
+
+        /* --- ACADEMY SECTION --- */
+        .courses-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; margin: 40px 0;
+        }
+        .course-card {
+            border: 1px solid #333; padding: 30px; background: #0a0a0a;
+            position: relative; transition: all 0.3s;
+        }
+        .course-card:hover {
+            border-color: var(--neon-green); box-shadow: 0 0 20px rgba(0,255,65,0.2);
+        }
+        .course-level {
+            display: inline-block; color: var(--neon-green); font-size: 0.7rem;
+            border: 1px solid var(--neon-green); padding: 4px 8px; margin-bottom: 15px;
+        }
+        .premium-badge {
+            display: inline-block; background: #ff6b35; color: white; font-size: 0.65rem;
+            padding: 4px 8px; margin-left: 8px; border-radius: 2px; font-weight: bold;
+        }
+        .course-card h3 {
+            color: white; margin-bottom: 10px; font-size: 1.3rem;
+        }
+        .course-card p {
+            color: #777; font-size: 0.9rem; margin-bottom: 15px; line-height: 1.6; text-align: center;
+        }
+        .course-topics {
+            color: #666; font-size: 0.85rem; margin: 15px 0; text-align: center;
+        }
+        .course-topics li {
+            margin-left: 20px; margin-bottom: 5px;
+        }
+        .course-duration {
+            color: var(--neon-green); font-size: 0.8rem; margin-top: 15px; text-align: center;
+        }
+        .course-price {
+            margin-top: 15px; padding-top: 15px; border-top: 1px solid #333;
+            font-size: 0.85rem; color: #666; text-align: center;
+        }
+        .free-badge {
+            display: inline-block; color: var(--neon-green); font-weight: bold;
+            background: rgba(0,255,65,0.1); padding: 4px 8px; border-radius: 2px;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px; margin: 60px 0;
+        }
+        .feature-item {
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 3rem; color: var(--neon-green); margin-bottom: 15px;
+        }
+        .feature-item h3 {
+            color: white; margin-bottom: 10px; font-size: 1.1rem;
+        }
+        .feature-item p {
+            color: #888; font-size: 0.9rem; line-height: 1.6; text-align: center;
+        }
+
+        /* --- PRICING SECTION --- */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; margin: 60px 0;
+        }
+        .pricing-card {
+            border: 2px solid #333; padding: 40px 30px; background: #0a0a0a;
+            position: relative; transition: all 0.3s; text-align: center;
+        }
+        .pricing-card.featured {
+            border-color: var(--neon-green); transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0,255,65,0.3);
+        }
+        .pricing-badge {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--neon-green); color: black; padding: 5px 15px;
+            font-size: 0.75rem; font-weight: bold;
+        }
+        .pricing-card h3 {
+            color: white; margin: 20px 0 10px 0; font-size: 1.3rem;
+        }
+        .pricing-card p {
+            color: #888; font-size: 0.9rem; margin-bottom: 30px;
+        }
+        .price {
+            font-size: 2.5rem; color: var(--neon-green); font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .price-period {
+            color: #666; font-size: 0.85rem; margin-bottom: 30px;
+        }
+        .price-features {
+            text-align: center; margin: 30px 0; list-style: none;
+        }
+        .price-features li {
+            color: #888; font-size: 0.9rem; padding: 8px 0; border-bottom: 1px solid #222;
+        }
+        .price-features li:before {
+            content: "▸ "; color: var(--neon-green); margin-right: 8px;
+        }
+        .pricing-card .cta-btn {
+            width: 100%; margin-top: 20px;
+        }
+
+        /* --- MOBILE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            section h2 { font-size: 1.8rem; }
+            .menu-toggle { display: block; }
+            
+            .nav-links {
+                position: fixed; top: 0; right: -100%; height: 100vh; width: 70%;
+                background: #000; flex-direction: column; justify-content: center;
+                transition: 0.4s; border-left: 1px solid var(--neon-green);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.2rem; margin: 15px 0; }
+            
+            .pricing-card.featured { transform: scale(1); }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">KALI<span>CYPHER</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#academy" onclick="toggleMenu()">ACADEMY</a>
+            <a href="#features" onclick="toggleMenu()">FEATURES</a>
+            <a href="#pricing" onclick="toggleMenu()">PRICING</a>
+            <a href="#certification" onclick="toggleMenu()">CERTIFICATION</a>
+
+            <button class="cta-btn" onclick="openAuth()">START HACKING</button>
+        </div>
+    </nav>
+
+    <header>
+        <h1>ACCESS THE <span>ECOSYSTEM</span></h1>
+        <p>The world's first AI-powered cybersecurity ecosystem. Real missions. Real Kali Linux. Real-time Gemini AI guidance.</p>
+        <button class="cta-btn" style="padding: 18px 36px;" onclick="openAuth()">INITIALIZE MISSION</button>
+    </header>
+
+    <section id="academy">
+        <h2>MASTER <span>ACADEMY</span></h2>
+        <p class="section-subtitle" style="text-align: center; margin:0 auto;" >Industry-leading courses designed for ethical hackers, penetration testers, and security professionals</p>
+        
+        <div class="courses-grid">
+            <div class="course-card">
+                <span class="course-level">FOUNDATIONAL</span><span class="free-badge">FREE</span>
+                <h3>Network Reconnaissance</h3>
+                <p>Master the art of gathering intelligence on network infrastructure, identifying vulnerabilities, and mapping target systems like a true operator.</p>
+                <ul class="course-topics">
+                    <li>Network scanning & enumeration</li>
+                    <li>Port analysis & service identification</li>
+                    <li>Network mapping techniques</li>
+                    <li>Packet analysis fundamentals</li>
+                </ul>
+                <p class="course-duration">⏱ 6 weeks | 24 hours</p>
+                <p class="course-price">✓ Included in all tiers | Free sample available</p>
+            </div>
+
+            <div class="course-card">
+                <span class="course-level">INTERMEDIATE</span><span class="free-badge" style="background: rgba(100,200,255,0.1); color: #64c8ff;">PAID</span>
+                <h3>Exploitation & Payloads</h3>
+                <p>Deep dive into vulnerability exploitation, payload delivery, and post-exploitation scenarios. From detection to shell access.</p>
+                <ul class="course-topics">
+                    <li>Vulnerability assessment methodology</li>
+                    <li>Metasploit framework mastery</li>
+                    <li>Payload generation & delivery</li>
+                    <li>Privilege escalation techniques</li>
+                </ul>
+                <p class="course-duration">⏱ 8 weeks | 32 hours</p>
+                <p class="course-price">💰 $49 or included in RECRUIT tier (+$29/mo)</p>
+            </div>
+
+            <div class="course-card">
+                <span class="course-level">ADVANCED</span><span class="free-badge" style="background: rgba(100,200,255,0.1); color: #64c8ff;">PAID</span>
+                <h3>Advanced Persistent Threats</h3>
+                <p>Understand APT tradecraft, evasion techniques, and persistence mechanisms used by nation-state actors and elite threat groups.</p>
+                <ul class="course-topics">
+                    <li>APT tactics & techniques (MITRE ATT&CK)</li>
+                    <li>Evasion & AV bypass methods</li>
+                    <li>Persistence establishment</li>
+                    <li>C2 infrastructure deployment</li>
+                </ul>
+                <p class="course-duration">⏱ 10 weeks | 40 hours</p>
+                <p class="course-price">💰 $59 or included in RECRUIT tier (+$29/mo)</p>
+            </div>
+
+            <div class="course-card">
+                <span class="course-level">SPECIALIZED</span><span class="free-badge" style="background: rgba(100,200,255,0.1); color: #64c8ff;">PAID</span>
+                <h3>Web Application Security</h3>
+                <p>From OWASP Top 10 to zero-days. Master web exploitation, authentication bypass, and secure code review techniques.</p>
+                <ul class="course-topics">
+                    <li>OWASP Top 10 deep-dive</li>
+                    <li>SQL Injection & NoSQL attacks</li>
+                    <li>Authentication mechanisms</li>
+                    <li>API security assessment</li>
+                </ul>
+                <p class="course-duration">⏱ 7 weeks | 28 hours</p>
+                <p class="course-price">💰 $69 or included in OPERATOR tier (+$99/mo)</p>
+            </div>
+
+            <div class="course-card">
+                <span class="course-level">SPECIALIZED</span><span class="free-badge" style="background: rgba(100,200,255,0.1); color: #64c8ff;">PAID</span>
+                <h3>Forensics & Incident Response</h3>
+                <p>Investigate breaches, collect evidence, preserve digital artifacts, and respond to red team attacks in real-time operations.</p>
+                <ul class="course-topics">
+                    <li>Digital forensics fundamentals</li>
+                    <li>Memory & disk forensics</li>
+                    <li>Incident response procedures</li>
+                    <li>Evidence collection & chain of custody</li>
+                </ul>
+                <p class="course-duration">⏱ 8 weeks | 32 hours</p>
+                <p class="course-price">💰 $79 or included in OPERATOR tier (+$99/mo)</p>
+            </div>
+
+            <div class="course-card">
+                <span class="course-level">EXPERT</span><span class="premium-badge">PREMIUM</span>
+                <h3>Red Team Operations</h3>
+                <p>Elite-level training for conducting full-scope red team engagements, purple team exercises, and advanced security assessments.</p>
+                <ul class="course-topics">
+                    <li>Red team planning & methodology</li>
+                    <li>Social engineering at scale</li>
+                    <li>Physical security bypass</li>
+                    <li>Reporting & impact assessment</li>
+                </ul>
+                <p class="course-duration">⏱ 12 weeks | 48 hours</p>
+                <p style="color: #ff6b35; font-size: 0.8rem; margin-top: 10px;">🔒 OPERATOR tier and above</p>
+                <p class="course-price" style="color: #ff6b35;">💰 $149 standalone or included in OPERATOR/ELITE tier</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>CORE <span>FEATURES</span></h2>
+        <p class="section-subtitle" style="text-align: center; margin: 0 auto;">Cutting-edge tools and infrastructure to execute professional-grade security operations</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h3>Live Lab Environment</h3>
+                <p>Pre-configured Kali Linux VMs with real vulnerabilities, live targets, and isolated networks for hands-on practice without constraints.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Guidance</h3>
+                <p>Real-time assistance from Gemini AI providing hints, explanations, and strategic guidance without giving away the solution.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h3>Interactive Missions</h3>
+                <p>Progressive hacking missions from reconnaissance to exploitation, with dynamic difficulty scaling and real-world scenarios.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📈</div>
+                <h3>Progress Tracking</h3>
+                <p>Detailed analytics dashboard tracking your skill development, completion rates, and performance metrics across all domains.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Infrastructure</h3>
+                <p>Enterprise-grade isolated networks, encrypted communications, and audit logs for conducting realistic security assessments.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🏆</div>
+                <h3>Certification Exams</h3>
+                <p>Industry-recognized certifications upon exam completion. CEH, OSCP, and GPEN-equivalent credentials. Exam fee: $199 (included in ELITE COMMANDER tier).</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">👥</div>
+                <h3>Expert Community</h3>
+                <p>Access to forums, live workshops, and mentorship from penetration testing professionals and red team operators.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📚</div>
+                <h3>Resource Library</h3>
+                <p>Comprehensive documentation, exploit databases, tool tutorials, and security research papers for continuous learning.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🛠️</div>
+                <h3>Tool Integration</h3>
+                <p>Pre-installed suite of industry-standard tools: Burp Suite, Metasploit, Wireshark, Nmap, and custom KaliCypher utilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>OPERATION <span>PRICING</span></h2>
+        <p class="section-subtitle" style="text-align: center; margin: 0 auto;">Choose your mission tier and gain unrestricted access to the KaliCypher ecosystem</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>RECRUIT</h3>
+                <p>Perfect for beginners and hobbyists getting started with cybersecurity</p>
+                <div class="price">$29</div>
+                <div class="price-period">per month</div>
+                <ul class="price-features">
+                    <li>3 foundational courses (FREE)</li>
+                    <li>Basic lab environment (shared)</li>
+                    <li>Community forum access</li>
+                    <li>Standard AI assistance</li>
+                    <li>5 live missions per month</li>
+                    <li>Mobile app limited features</li>
+                    <li style="text-decoration: line-through; opacity: 0.6;">Expert courses (LOCKED)</li>
+                    <li style="text-decoration: line-through; opacity: 0.6;">Certification exams (NOT INCLUDED)</li>
+                </ul>
+                <button class="cta-btn" onclick="openAuth()">SELECT TIER</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-badge">MOST POPULAR</div>
+                <h3>OPERATOR</h3>
+                <p>Professional-grade access for penetration testers and security professionals</p>
+                <div class="price">$99</div>
+                <div class="price-period">per month</div>
+                <ul class="price-features">
+                    <li>All courses (6 total) - UNLOCKED</li>
+                    <li>Expert Red Team course - INCLUDED</li>
+                    <li>Dedicated private lab</li>
+                    <li>Unlimited live missions</li>
+                    <li>Priority AI support</li>
+                    <li>Monthly red team scenarios</li>
+                    <li>Full mobile app access</li>
+                    <li>Job board access</li>
+                    <li style="color: #ff6b35; font-weight: bold;">Certification Exam: $199 (per exam)</li>
+                </ul>
+                <button class="cta-btn" onclick="openAuth()">ENLIST NOW</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>ELITE COMMANDER</h3>
+                <p>Enterprise solution for teams and advanced security operations</p>
+                <div class="price">$299</div>
+                <div class="price-period">per month</div>
+                <ul class="price-features">
+                    <li>Team workspace (up to 5 members)</li>
+                    <li>All courses (6 total) - UNLIMITED</li>
+                    <li>Expert Red Team course - INCLUDED</li>
+                    <li>Custom lab environments</li>
+                    <li>Enterprise-grade infrastructure</li>
+                    <li>Dedicated security mentor</li>
+                    <li>Quarterly penetration tests</li>
+                    <li>Custom course development</li>
+                    <li>SLA & priority support</li>
+                    <li style=\"color: var(--neon-green); font-weight: bold;\">✓ Certification Exams INCLUDED (2/year)</li>
+                </ul>
+                <button class="cta-btn" onclick="openAuth()">CONTACT SALES</button>
+            </div>
+        </div>
+
+        <p style="text-align: center; color: #777; margin-top: 60px; font-size: 0.9rem; margin: 0 auto;">
+            All plans include 14-day free trial. No credit card required. Cancel anytime.<br>
+            <span style="color: var(--neon-green);">Enterprise & custom plans available. Contact: enterprise@kalichpher.io</span>
+        </p>
+    </section>
+
+    <section id="certification" style="background: #0a0a0a;">
+        <h2>CERTIFICATION <span>EXAM POLICY</span></h2>
+        <p class="section-subtitle" style="text-align: center; margin: 0 auto;">Earn industry-recognized credentials by passing our comprehensive certification exams</p>
+        
+        <div style="max-width: 900px; margin: 0 auto; background: #111; border: 1px solid #333; padding: 40px; text-align: center;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">WHO CAN TAKE THE EXAM?</h3>
+                    <ul style="color: #888; font-size: 0.95rem; line-height: 1.8; text-align: center;">
+                        <li style="margin-bottom: 12px;">✓ <strong>OPERATOR tier</strong> - Must pay $199 per exam attempt</li>
+                        <li style="margin-bottom: 12px;">✓ <strong>ELITE COMMANDER tier</strong> - 2 free exams per year included</li>
+                        <li style="margin-bottom: 12px;">✓ <strong>RECRUIT tier</strong> - NOT eligible (upgrade required)</li>
+                        <li style="margin-bottom: 12px;">✓ Must complete minimum 80% of course material before exam eligibility</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">WHAT YOU GET</h3>
+                    <ul style="color: #888; font-size: 0.95rem; line-height: 1.8; text-align: center;">
+                        <li style="margin-bottom: 12px;">🎓 Industry-recognized digital certificate</li>
+                        <li style="margin-bottom: 12px;">📜 Shareable credential on LinkedIn & resume</li>
+                        <li style="margin-bottom: 12px;">🏅 KaliCypher badge in community profile</li>
+                        <li style="margin-bottom: 12px;">💼 Premium job board listings (exclusive access)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; border-top: 1px solid #333; padding-top: 30px;">
+                <h3 style="color: white; margin-bottom: 15px; font-size: 1.1rem;">EXAM DETAILS</h3>
+                <p style="color: #888; margin-bottom: 12px; text-align: center;"><strong>Duration:</strong> 3 hours | <strong>Format:</strong> Practical skills-based exam | <strong>Passing Score:</strong> 75%+</p>
+                <p style="color: #888; margin-bottom: 12px; text-align: center;"><strong>Certificate:</strong> Valid for 3 years | <strong>Renewal:</strong> Retake exam or complete advanced course</p>
+                <p style="color: #ff6b35; text-align: center;"><strong>⚠️ Important:</strong> Each exam attempt costs $199 if on OPERATOR tier. You have 3 attempts included in your first month. After that, $199 per attempt.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-card">
+            <span class="close-btn" onclick="closeAuth()">[CLOSE X]</span>
+            <div id="login-section">
+                <h2 style="color:white; margin-bottom: 10px;">LOGIN</h2>
+                <input type="email" placeholder="OPERATOR_EMAIL">
+                <input type="password" placeholder="ACCESS_KEY">
+                <button class="cta-btn" style="width:100%" onclick="simulateLogin()">AUTHENTICATE</button>
+                <p style="font-size:0.7rem; margin-top:15px; color:#555">NEW? <span style="color:var(--neon-green); cursor:pointer" onclick="toggleAuth()">REGISTER IDENTITY</span></p>
+            </div>
+            <div id="signup-section" class="hidden">
+                <h2 style="color:white; margin-bottom: 10px;">REGISTER</h2>
+                <input type="text" placeholder="CODENAME">
+                <input type="email" placeholder="EMAIL">
+                <input type="password" placeholder="SET_ACCESS_KEY">
+                <button class="cta-btn" style="width:100%" onclick="simulateLogin()">CREATE PROFILE</button>
+                <p style="font-size:0.7rem; margin-top:15px; color:#555">KNOWN? <span style="color:var(--neon-green); cursor:pointer" onclick="toggleAuth()">BACK TO LOGIN</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        function openAuth() { 
+            document.getElementById('authModal').style.display = 'flex';
+            if(window.innerWidth <= 768) toggleMenu(); // Close mobile menu if open
+        }
+        function closeAuth() { document.getElementById('authModal').style.display = 'none'; }
+        function toggleAuth() {
+            document.getElementById('login-section').classList.toggle('hidden');
+            document.getElementById('signup-section').classList.toggle('hidden');
+        }
+        function simulateLogin() {
+            alert("ACCESS GRANTED.");
+            window.location.href = "dashboard.html"; 
+        }
+        
+        async function handleAuth(type) {
+            const isSignup = type === 'signup';
+            const email = document.querySelector(isSignup ? '#signup-section input[type="email"]' : '#login-section input[type="email"]').value;
+            const password = document.querySelector(isSignup ? '#signup-section input[type="password"]' : '#login-section input[type="password"]').value;
+            const username = isSignup ? document.querySelector('#signup-section input[type="text"]').value : null;
+
+            const endpoint = isSignup ? '/api/register' : '/api/login';
+            const body = isSignup ? { username, email, password } : { email, password };
+
+            try {
+                const response = await fetch(`http://localhost:3000${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('token', data.token); // Save the digital key
+                    window.location.href = "dashboard.html";
+                } else {
+                    alert(data.message || "Authentication Failed");
+                }
+            } catch (err) {
+                console.error("Connection Error:", err);
+            }
+        }
+    
+
+    </script>
+</body>
+</html>
